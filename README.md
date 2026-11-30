@@ -9,7 +9,7 @@ An Agentic Retrieval-Augmented Generation (RAG) assistant for **Indian Income Ta
 - **`agent.py`**: Configures the CrewAI `Legal Tax & GST Research Assistant` agent backed by Groq (`openai/gpt-oss-120b`) and the MCP tools, enforcing source citations, Tax vs. GST distinction, anti-hallucination grounding, and a legal disclaimer.
 - **`api.py`**: FastAPI service exposing `/ask` and `/sources`.
 - **`app.py`**: Streamlit chat interface with a Knowledge Base sidebar.
- 
+
 ## Setup & Installation
 
 1. **Configure environment variables**:

@@ -1,0 +1,30 @@
+[project]
+name = "agentic-rag"
+version = "0.1.0"
+description = "Legal (Tax & GST) Agentic RAG powered by Groq (openai/gpt-oss-120b), CrewAI, MCP, and ChromaDB"
+readme = "README.md"
+authors = [
+    { name = "joeharsonj18@gmail.com", email = "joeharsonj18@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb>=1.5.9",
+    "crewai>=1.15.45",
+    "crewai-tools[mcp]>=1.15.45",
+    "fastapi>=0.165.0",
+    "groq>=0.18.0",
+    "litellm>=1.60.0",
+    "mcp>=1.30.0",
+    "pypdf>=7.2.0",
+    "python-dotenv>=1.2.4",
+    "sentence-transformers>=3.0.0",
+    "streamlit>=1.67.0",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+agentic-rag = "agentic_rag:main"
+
+[build-system]
+requires = ["uv_build>=0.12.8,<0.13.0"]
+build-backend = "uv_build"

@@ -1,0 +1,10 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+.env
+chroma_db
+.crewai_tmp
+.pytest_cache
+eval_results.json

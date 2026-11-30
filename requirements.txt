@@ -1,0 +1,12 @@
+crewai
+crewai-tools[mcp]
+mcp
+groq
+litellm
+chromadb
+sentence-transformers
+pypdf
+streamlit
+fastapi
+uvicorn
+python-dotenv

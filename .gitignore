@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+wheels/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment & Secrets (never commit API keys)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Vector Store & Runtime Artifacts
+chroma_db/
+.crewai/
+.crewai_tmp/
+*.log
+
+# Large Legal PDFs (Income-tax-Act PDF is >100MB, exceeding GitHub's file limit)
+Legal_data/
+data/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

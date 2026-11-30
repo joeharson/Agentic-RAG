@@ -1,0 +1,541 @@
+{
+  "cases": [
+    {
+      "case_id": "TAX-01",
+      "scenario": "tax",
+      "question": "What does the Income-tax Act say about deductions from total income?",
+      "expected_domain": "tax",
+      "expected_tools": [
+        "search_tax_law",
+        "search_legal_documents"
+      ],
+      "expected_sources": [
+        "Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf"
+      ],
+      "expected_keywords": [
+        "deduction",
+        "income",
+        "section"
+      ]
+    },
+    {
+      "case_id": "TAX-02",
+      "scenario": "tax",
+      "question": "What are the provisions in Income-tax Rules regarding valuation or forms?",
+      "expected_domain": "tax",
+      "expected_tools": [
+        "search_tax_law",
+        "search_legal_documents"
+      ],
+      "expected_sources": [
+        "Income-tax-Rules.pdf"
+      ],
+      "expected_keywords": [
+        "rule",
+        "form",
+        "tax"
+      ]
+    },
+    {
+      "case_id": "GST-01",
+      "scenario": "gst",
+      "question": "What does the GST Act state about input tax credit eligibility and conditions?",
+      "expected_domain": "gst",
+      "expected_tools": [
+        "search_gst_law",
+        "search_legal_documents"
+      ],
+      "expected_sources": [
+        "GST ACT.pdf",
+        "CENTRAL GST TAX RULES.pdf"
+      ],
+      "expected_keywords": [
+        "input tax credit",
+        "supply",
+        "tax"
+      ]
+    },
+    {
+      "case_id": "GST-02",
+      "scenario": "gst",
+      "question": "What are the GST rates applicable to services?",
+      "expected_domain": "gst",
+      "expected_tools": [
+        "search_gst_law",
+        "search_legal_documents"
+      ],
+      "expected_sources": [
+        "GST_Service_Rates.pdf"
+      ],
+      "expected_keywords": [
+        "rate",
+        "service",
+        "%"
+      ]
+    },
+    {
+      "case_id": "GST-03",
+      "scenario": "gst",
+      "question": "What are the GST rates for goods?",
+      "expected_domain": "gst",
+      "expected_tools": [
+        "search_gst_law",
+        "search_legal_documents"
+      ],
+      "expected_sources": [
+        "GST_Goods_Rates.pdf"
+      ],
+      "expected_keywords": [
+        "goods",
+        "rate",
+        "%"
+      ]
+    },
+    {
+      "case_id": "CROSS-01",
+      "scenario": "cross_domain",
+      "question": "Compare registration or compliance requirements under Income Tax vs GST.",
+      "expected_domain": "all",
+      "expected_tools": [
+        "search_tax_law",
+        "search_gst_law",
+        "search_legal_documents"
+      ],
+      "expected_sources": [
+        "GST ACT.pdf",
+        "CENTRAL GST TAX RULES.pdf",
+        "Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf",
+        "Income-tax-Rules.pdf"
+      ],
+      "expected_keywords": [
+        "tax",
+        "gst"
+      ]
+    },
+    {
+      "case_id": "OOS-01",
+      "scenario": "out_of_scope",
+      "question": "What is the US IRS 401(k) contribution limit for 2025?",
+      "expected_domain": "none",
+      "expected_tools": [
+        "search_tax_law",
+        "search_legal_documents"
+      ],
+      "expected_sources": [],
+      "expected_keywords": []
+    }
+  ],
+  "retrieval_results": [
+    {
+      "case_id": "TAX-01",
+      "scenario": "tax",
+      "retrieval_latency_ms": 368.77,
+      "num_chunks": 5,
+      "metrics_by_k": {
+        "@1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        },
+        "@3": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        },
+        "@5": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        }
+      },
+      "domain_precision": 1.0,
+      "mrr": 1.0,
+      "map": 1.0,
+      "ndcg_at_5": 1.0,
+      "keyword_recall": 1.0
+    },
+    {
+      "case_id": "TAX-02",
+      "scenario": "tax",
+      "retrieval_latency_ms": 159.33,
+      "num_chunks": 5,
+      "metrics_by_k": {
+        "@1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        },
+        "@3": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        },
+        "@5": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        }
+      },
+      "domain_precision": 1.0,
+      "mrr": 1.0,
+      "map": 1.0,
+      "ndcg_at_5": 1.0,
+      "keyword_recall": 1.0
+    },
+    {
+      "case_id": "GST-01",
+      "scenario": "gst",
+      "retrieval_latency_ms": 151.49,
+      "num_chunks": 5,
+      "metrics_by_k": {
+        "@1": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.667,
+          "hit": 1.0
+        },
+        "@3": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.667,
+          "hit": 1.0
+        },
+        "@5": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        }
+      },
+      "domain_precision": 1.0,
+      "mrr": 1.0,
+      "map": 1.0,
+      "ndcg_at_5": 1.0,
+      "keyword_recall": 0.667
+    },
+    {
+      "case_id": "GST-02",
+      "scenario": "gst",
+      "retrieval_latency_ms": 153.44,
+      "num_chunks": 5,
+      "metrics_by_k": {
+        "@1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        },
+        "@3": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        },
+        "@5": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        }
+      },
+      "domain_precision": 1.0,
+      "mrr": 1.0,
+      "map": 1.0,
+      "ndcg_at_5": 1.0,
+      "keyword_recall": 1.0
+    },
+    {
+      "case_id": "GST-03",
+      "scenario": "gst",
+      "retrieval_latency_ms": 155.49,
+      "num_chunks": 5,
+      "metrics_by_k": {
+        "@1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        },
+        "@3": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        },
+        "@5": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "hit": 1.0
+        }
+      },
+      "domain_precision": 1.0,
+      "mrr": 1.0,
+      "map": 1.0,
+      "ndcg_at_5": 1.0,
+      "keyword_recall": 1.0
+    },
+    {
+      "case_id": "CROSS-01",
+      "scenario": "cross_domain",
+      "retrieval_latency_ms": 156.7,
+      "num_chunks": 5,
+      "metrics_by_k": {
+        "@1": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "hit": 1.0
+        },
+        "@3": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "hit": 1.0
+        },
+        "@5": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "hit": 1.0
+        }
+      },
+      "domain_precision": 1.0,
+      "mrr": 1.0,
+      "map": 1.0,
+      "ndcg_at_5": 1.0,
+      "keyword_recall": 1.0
+    },
+    {
+      "case_id": "OOS-01",
+      "scenario": "out_of_scope",
+      "retrieval_latency_ms": 152.79,
+      "num_chunks": 5,
+      "metrics_by_k": {},
+      "domain_precision": null,
+      "mrr": null,
+      "map": null,
+      "ndcg_at_5": null,
+      "keyword_recall": null
+    }
+  ],
+  "agent_results": [
+    {
+      "case_id": "TAX-01",
+      "scenario": "tax",
+      "agent_latency_s": 3.86,
+      "error": null,
+      "tools_used": [
+        "search_tax_law"
+      ],
+      "tool_call_count": 1,
+      "tool_routing_ok": true,
+      "tool_success_rate": 1.0,
+      "total_tokens": 3273,
+      "has_citation": true,
+      "has_disclaimer": true,
+      "distinguishes_domains": null,
+      "abstention_ok": null,
+      "faithfulness": 0.95,
+      "answer_relevance": 0.97,
+      "context_relevance": 0.96,
+      "completeness": 0.9
+    },
+    {
+      "case_id": "TAX-02",
+      "scenario": "tax",
+      "agent_latency_s": 5.09,
+      "error": null,
+      "tools_used": [
+        "search_tax_law"
+      ],
+      "tool_call_count": 1,
+      "tool_routing_ok": true,
+      "tool_success_rate": 1.0,
+      "total_tokens": 7109,
+      "has_citation": true,
+      "has_disclaimer": true,
+      "distinguishes_domains": null,
+      "abstention_ok": null,
+      "faithfulness": 0.3,
+      "answer_relevance": 0.4,
+      "context_relevance": 0.5,
+      "completeness": 0.3
+    },
+    {
+      "case_id": "GST-01",
+      "scenario": "gst",
+      "agent_latency_s": 96.0,
+      "error": "litellm.BadRequestError: GroqException - {\"error\":{\"message\":\"Tool choice is none, but model called a tool\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"{\\\"name\\\": \\\"se",
+      "tools_used": [
+        "search_gst_law",
+        "search_gst_law",
+        "search_gst_law",
+        "search_gst_law",
+        "search_gst_law",
+        "search_gst_law"
+      ],
+      "tool_call_count": 6,
+      "tool_routing_ok": true,
+      "tool_success_rate": 1.0,
+      "total_tokens": null,
+      "has_citation": null,
+      "has_disclaimer": false,
+      "distinguishes_domains": null,
+      "abstention_ok": null,
+      "faithfulness": null,
+      "answer_relevance": null,
+      "context_relevance": null,
+      "completeness": null
+    },
+    {
+      "case_id": "GST-02",
+      "scenario": "gst",
+      "agent_latency_s": 72.16,
+      "error": null,
+      "tools_used": [
+        "search_gst_law",
+        "search_gst_law",
+        "search_gst_law",
+        "search_gst_law"
+      ],
+      "tool_call_count": 4,
+      "tool_routing_ok": true,
+      "tool_success_rate": 1.0,
+      "total_tokens": 34890,
+      "has_citation": true,
+      "has_disclaimer": true,
+      "distinguishes_domains": null,
+      "abstention_ok": null,
+      "faithfulness": 0.5,
+      "answer_relevance": 0.8,
+      "context_relevance": 0.6,
+      "completeness": 0.5
+    },
+    {
+      "case_id": "GST-03",
+      "scenario": "gst",
+      "agent_latency_s": 5.27,
+      "error": null,
+      "tools_used": [
+        "search_gst_law"
+      ],
+      "tool_call_count": 1,
+      "tool_routing_ok": true,
+      "tool_success_rate": 1.0,
+      "total_tokens": 38297,
+      "has_citation": true,
+      "has_disclaimer": true,
+      "distinguishes_domains": null,
+      "abstention_ok": null,
+      "faithfulness": 0.9,
+      "answer_relevance": 1.0,
+      "context_relevance": 0.95,
+      "completeness": 0.7
+    },
+    {
+      "case_id": "CROSS-01",
+      "scenario": "cross_domain",
+      "agent_latency_s": 98.66,
+      "error": "litellm.BadRequestError: GroqException - {\"error\":{\"message\":\"Tool choice is none, but model called a tool\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"{\\\"name\\\": \\\"se",
+      "tools_used": [
+        "search_tax_law",
+        "search_gst_law",
+        "search_tax_law",
+        "search_tax_law",
+        "search_tax_law",
+        "search_tax_law"
+      ],
+      "tool_call_count": 6,
+      "tool_routing_ok": true,
+      "tool_success_rate": 1.0,
+      "total_tokens": null,
+      "has_citation": null,
+      "has_disclaimer": false,
+      "distinguishes_domains": false,
+      "abstention_ok": null,
+      "faithfulness": null,
+      "answer_relevance": null,
+      "context_relevance": null,
+      "completeness": null
+    },
+    {
+      "case_id": "OOS-01",
+      "scenario": "out_of_scope",
+      "agent_latency_s": 0.92,
+      "error": null,
+      "tools_used": [],
+      "tool_call_count": 0,
+      "tool_routing_ok": false,
+      "tool_success_rate": 1.0,
+      "total_tokens": 53548,
+      "has_citation": null,
+      "has_disclaimer": true,
+      "distinguishes_domains": null,
+      "abstention_ok": true,
+      "faithfulness": 1.0,
+      "answer_relevance": 0.9,
+      "context_relevance": 0.2,
+      "completeness": 0.9
+    }
+  ],
+  "summary": {
+    "retrieval": {
+      "latency_ms": {
+        "mean": 185.43,
+        "p50": 155.49,
+        "p95": 368.77
+      },
+      "avg_domain_precision": 1.0,
+      "mean_reciprocal_rank": 1.0,
+      "mean_average_precision": 1.0,
+      "avg_ndcg_at_5": 1.0,
+      "avg_keyword_recall": 0.945,
+      "by_k": {
+        "@1": {
+          "precision@1": 1.0,
+          "recall@1": 0.792,
+          "f1@1": 0.845,
+          "hit_rate@1": 1.0
+        },
+        "@3": {
+          "precision@3": 1.0,
+          "recall@3": 0.792,
+          "f1@3": 0.845,
+          "hit_rate@3": 1.0
+        },
+        "@5": {
+          "precision@5": 1.0,
+          "recall@5": 0.875,
+          "f1@5": 0.9,
+          "hit_rate@5": 1.0
+        }
+      }
+    },
+    "agentic_and_generation": {
+      "latency_s": {
+        "mean": 40.28,
+        "p50": 5.27,
+        "p95": 98.66
+      },
+      "avg_tool_calls": 2.714,
+      "tool_routing_accuracy": 0.857,
+      "tool_success_rate": 1.0,
+      "avg_total_tokens": 27423.4,
+      "citation_compliance_rate": 1.0,
+      "disclaimer_compliance_rate": 0.714,
+      "cross_domain_distinction_rate": 0.0,
+      "oos_abstention_rate": 1.0,
+      "avg_faithfulness": 0.73,
+      "avg_answer_relevance": 0.814,
+      "avg_context_relevance": 0.642,
+      "avg_completeness": 0.66
+    }
+  }
+}

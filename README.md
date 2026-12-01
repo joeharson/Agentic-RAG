@@ -11,7 +11,7 @@ An Agentic Retrieval-Augmented Generation (RAG) assistant for **Indian Income Ta
 - **`app.py`**: Streamlit chat interface with a Knowledge Base sidebar.
 
 ## Setup & Installation
- 
+
 1. **Configure environment variables**:
    Copy `.env.example` to `.env` and set your Groq API key:
    ```bash

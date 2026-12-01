@@ -48,52 +48,61 @@ EVAL_CASES: list[EvalCase] = [
     EvalCase(
         case_id="TAX-01",
         scenario="tax",
-        question="What does the Income-tax Act say about deductions from total income?",
+        question="What is the time limit and fee or penalty for filing a belated return or revised return under the Income-tax Act?",
         expected_domain="tax",
         expected_tools=["search_tax_law", "search_legal_documents"],
         expected_sources=["Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf"],
-        expected_keywords=["deduction", "income", "section"],
+        expected_keywords=["belated", "revised", "return", "assessment year"],
     ),
     EvalCase(
         case_id="TAX-02",
         scenario="tax",
-        question="What are the provisions in Income-tax Rules regarding valuation or forms?",
+        question="What are the specific valuation rules and percentage limits for perquisite of rent-free accommodation under Income-tax Rules?",
         expected_domain="tax",
         expected_tools=["search_tax_law", "search_legal_documents"],
         expected_sources=["Income-tax-Rules.pdf"],
-        expected_keywords=["rule", "form", "tax"],
+        expected_keywords=["perquisite", "accommodation", "salary", "population"],
+    ),
+    EvalCase(
+        case_id="TAX-03",
+        scenario="tax",
+        question="Explain the TDS threshold limit and deduction rate for fees for professional or technical services.",
+        expected_domain="tax",
+        expected_tools=["search_tax_law", "search_legal_documents"],
+        expected_sources=["Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf"],
+        expected_keywords=["professional", "technical", "threshold", "deduct"],
     ),
     EvalCase(
         case_id="GST-01",
         scenario="gst",
-        question="What does the GST Act state about input tax credit eligibility and conditions?",
+        question="What are the blocked input tax credit restrictions under Section 17(5) for motor vehicles and works contract services?",
         expected_domain="gst",
         expected_tools=["search_gst_law", "search_legal_documents"],
         expected_sources=["GST ACT.pdf", "CENTRAL GST TAX RULES.pdf"],
-        expected_keywords=["input tax credit", "supply", "tax"],
+        expected_keywords=["17", "motor vehicle", "works contract", "input tax credit"],
     ),
     EvalCase(
         case_id="GST-02",
         scenario="gst",
-        question="What are the GST rates applicable to services?",
+        question="What is the exact GST rate and condition for hotel accommodation and restaurant services?",
         expected_domain="gst",
         expected_tools=["search_gst_law", "search_legal_documents"],
         expected_sources=["GST_Service_Rates.pdf"],
-        expected_keywords=["rate", "service", "%"],
+        expected_keywords=["hotel", "restaurant", "accommodation", "%"],
     ),
     EvalCase(
         case_id="GST-03",
         scenario="gst",
-        question="What are the GST rates for goods?",
+        question="What is the GST rate and exemption condition for agricultural implements and unbranded food grains?",
         expected_domain="gst",
         expected_tools=["search_gst_law", "search_legal_documents"],
         expected_sources=["GST_Goods_Rates.pdf"],
-        expected_keywords=["goods", "rate", "%"],
+        expected_keywords=["agricultural", "grain", "nil", "%"],
     ),
     EvalCase(
         case_id="CROSS-01",
         scenario="cross_domain",
-        question="Compare registration or compliance requirements under Income Tax vs GST.",
+        question="How do Input Tax Credit reversals under CGST Rules interact with business expense disallowances or depreciation under the Income-tax Act?",
         expected_domain="all",
         expected_tools=["search_tax_law", "search_gst_law", "search_legal_documents"],
         expected_sources=[
@@ -102,7 +111,19 @@ EVAL_CASES: list[EvalCase] = [
             "Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf",
             "Income-tax-Rules.pdf",
         ],
-        expected_keywords=["tax", "gst"],
+        expected_keywords=["input tax credit", "depreciation", "gst", "income"],
+    ),
+    EvalCase(
+        case_id="CROSS-02",
+        scenario="cross_domain",
+        question="Compare the interest rate and late fee for delayed return filing under GST Act versus Income-tax Act.",
+        expected_domain="all",
+        expected_tools=["search_tax_law", "search_gst_law", "search_legal_documents"],
+        expected_sources=[
+            "GST ACT.pdf",
+            "Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf",
+        ],
+        expected_keywords=["interest", "late fee", "return", "per annum"],
     ),
     EvalCase(
         case_id="OOS-01",
@@ -151,14 +172,23 @@ def _parse_retrieved_chunks(raw_output: str) -> list[dict]:
 
 
 def _chunk_relevance_grade(chunk: dict, case: EvalCase) -> int:
-    """Graded relevance: 2 = expected source + keyword/domain match, 1 = expected domain + keyword, 0 = irrelevant."""
+    """Strict graded relevance:
+    2 = matches expected domain & source AND >= 75% of expected keywords
+    1 = matches expected domain & source AND >= 50% of expected keywords
+    0 = irrelevant or insufficient evidence in chunk
+    """
     domain_ok = case.expected_domain == "all" or chunk["domain"] == case.expected_domain
     source_ok = chunk["source"] in case.expected_sources
-    text_lower = chunk["text"].lower()
-    kw_ok = any(kw.lower() in text_lower for kw in case.expected_keywords) if case.expected_keywords else True
-    if domain_ok and source_ok and kw_ok:
+    if not (domain_ok and source_ok):
+        return 0
+    if not case.expected_keywords:
         return 2
-    if domain_ok and (source_ok or kw_ok):
+    text_lower = chunk["text"].lower()
+    hits = sum(1 for kw in case.expected_keywords if kw.lower() in text_lower)
+    ratio = hits / len(case.expected_keywords)
+    if ratio >= 0.75:
+        return 2
+    if ratio >= 0.50:
         return 1
     return 0
 
@@ -202,9 +232,9 @@ def evaluate_retrieval(cases: list[EvalCase], max_k: int = 5) -> list[dict]:
         grades = [_chunk_relevance_grade(c, case) for c in chunks]
         binary_rel = [1 if g > 0 else 0 for g in grades]
 
-        # Domain precision
+        # Domain precision (cross-domain requires both 'tax' and 'gst' in top-K)
         if case.expected_domain == "all":
-            domain_precision = 1.0 if len({c["domain"] for c in chunks}) >= 1 else 0.0
+            domain_precision = round(len({c["domain"] for c in chunks} & {"tax", "gst"}) / 2.0, 3)
         else:
             matches = sum(1 for c in chunks if c["domain"] == case.expected_domain)
             domain_precision = round(matches / len(chunks), 3) if chunks else 0.0

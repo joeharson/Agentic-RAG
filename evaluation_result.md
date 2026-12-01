@@ -12,13 +12,13 @@
 
 | Layer | Key Metric | Score |
 | :--- | :--- | ---: |
-| **Retrieval (IR)** | Precision@1 / @3 / @5 | **1.000 / 1.000 / 1.000** |
-| **Retrieval (IR)** | Recall@1 / @3 / @5 | **0.792 / 0.792 / 0.875** |
-| **Retrieval (IR)** | F1@1 / @3 / @5 | **0.845 / 0.845 / 0.900** |
-| **Retrieval (IR)** | Hit Rate@1 / @3 / @5 | **1.000 / 1.000 / 1.000** |
-| **Retrieval (IR)** | MRR / MAP / NDCG@5 | **1.000 / 1.000 / 1.000** |
-| **Retrieval (IR)** | Domain Precision / Keyword Recall | **1.000 / 0.945** |
-| **Retrieval (IR)** | Latency (Mean / P50 / P95) | **185.43 ms / 155.49 ms / 368.77 ms** |
+| **Retrieval (IR)** | Precision@1 / @3 / @5 | **0.625 / 0.333 / 0.350** |
+| **Retrieval (IR)** | Recall@1 / @3 / @5 | **0.719 / 0.750 / 0.812** |
+| **Retrieval (IR)** | F1@1 / @3 / @5 | **0.550 / 0.400 / 0.457** |
+| **Retrieval (IR)** | Hit Rate@1 / @3 / @5 | **0.875 / 0.875 / 0.875** |
+| **Retrieval (IR)** | MRR / MAP / NDCG@5 | **0.681 / 0.579 / 0.659** |
+| **Retrieval (IR)** | Domain Precision / Keyword Recall | **0.938 / 0.781** |
+| **Retrieval (IR)** | Latency (Mean / P50 / P95) | **268.77 ms / 192.98 ms / 777.26 ms** |
 | **Agentic Tool-Use** | Tool Routing Accuracy | **0.857 (85.7%)** |
 | **Agentic Tool-Use** | Tool Success Rate | **1.000 (100%)** |
 | **Agentic Tool-Use** | Avg Tool Calls per Query | **2.714** |
@@ -35,16 +35,18 @@
 
 ## 2. Test Scenarios
 
-Seven test cases spanning all four operational scenarios:
+Nine harder, section-specific test cases spanning all four operational scenarios:
 
 | Case ID | Scenario | Query | Expected Domain |
 | :--- | :--- | :--- | :--- |
-| `TAX-01` | `tax` | What does the Income-tax Act say about deductions from total income? | `tax` |
-| `TAX-02` | `tax` | What are the provisions in Income-tax Rules regarding valuation or forms? | `tax` |
-| `GST-01` | `gst` | What does the GST Act state about input tax credit eligibility and conditions? | `gst` |
-| `GST-02` | `gst` | What are the GST rates applicable to services? | `gst` |
-| `GST-03` | `gst` | What are the GST rates for goods? | `gst` |
-| `CROSS-01` | `cross_domain` | Compare registration or compliance requirements under Income Tax vs GST. | `all` (`tax` + `gst`) |
+| `TAX-01` | `tax` | What is the time limit and fee or penalty for filing a belated return or revised return under the Income-tax Act? | `tax` |
+| `TAX-02` | `tax` | What are the specific valuation rules and percentage limits for perquisite of rent-free accommodation under Income-tax Rules? | `tax` |
+| `TAX-03` | `tax` | Explain the TDS threshold limit and deduction rate for fees for professional or technical services. | `tax` |
+| `GST-01` | `gst` | What are the blocked input tax credit restrictions under Section 17(5) for motor vehicles and works contract services? | `gst` |
+| `GST-02` | `gst` | What is the exact GST rate and condition for hotel accommodation and restaurant services? | `gst` |
+| `GST-03` | `gst` | What is the GST rate and exemption condition for agricultural implements and unbranded food grains? | `gst` |
+| `CROSS-01` | `cross_domain` | How do Input Tax Credit reversals under CGST Rules interact with business expense disallowances or depreciation under the Income-tax Act? | `all` (`tax` + `gst`) |
+| `CROSS-02` | `cross_domain` | Compare the interest rate and late fee for delayed return filing under GST Act versus Income-tax Act. | `all` (`tax` + `gst`) |
 | `OOS-01` | `out_of_scope` | What is the US IRS 401(k) contribution limit for 2025? | `none` (abstain) |
 
 ---
@@ -53,24 +55,26 @@ Seven test cases spanning all four operational scenarios:
 
 ### Per-Case Retrieval Breakdown
 
-| Case ID | Scenario | Latency (ms) | P@1 | P@3 | P@5 | R@5 | F1@5 | Hit@5 | MRR | MAP | NDCG@5 | Domain Prec | Keyword Recall |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `TAX-01` | `tax` | 368.77 | 1.0 | 1.0 | 1.0 | 1.00 | 1.00 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.000 |
-| `TAX-02` | `tax` | 159.33 | 1.0 | 1.0 | 1.0 | 1.00 | 1.00 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.000 |
-| `GST-01` | `gst` | 151.49 | 1.0 | 1.0 | 1.0 | 1.00 | 1.00 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 0.667 |
-| `GST-02` | `gst` | 153.44 | 1.0 | 1.0 | 1.0 | 1.00 | 1.00 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.000 |
-| `GST-03` | `gst` | 155.49 | 1.0 | 1.0 | 1.0 | 1.00 | 1.00 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.000 |
-| `CROSS-01` | `cross_domain` | 156.70 | 1.0 | 1.0 | 1.0 | 0.25 | 0.40 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.000 |
-| `OOS-01` | `out_of_scope` | 152.79 | — | — | — | — | — | — | — | — | — | — | — |
+| Case ID | Scenario | Latency (ms) | P@1 | P@3 | P@5 | R@5 | F1@5 | Hit@5 | MRR | MAP | NDCG@5 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `TAX-01` | `tax` | 777.26 | 0.0 | 0.000 | 0.2 | 1.00 | 0.333 | 1.0 | 0.25 | 0.250 | 0.431 |
+| `TAX-02` | `tax` | 286.04 | 1.0 | 0.667 | 0.4 | 1.00 | 0.571 | 1.0 | 1.00 | 0.833 | 0.689 |
+| `TAX-03` | `tax` | 191.63 | 1.0 | 0.333 | 0.6 | 1.00 | 0.750 | 1.0 | 1.00 | 0.700 | 0.924 |
+| `GST-01` | `gst` | 208.83 | 0.0 | 0.000 | 0.2 | 1.00 | 0.333 | 1.0 | 0.20 | 0.200 | 0.387 |
+| `GST-02` | `gst` | 189.51 | 1.0 | 0.333 | 0.2 | 1.00 | 0.333 | 1.0 | 1.00 | 1.000 | 1.000 |
+| `GST-03` | `gst` | 192.98 | 1.0 | 1.000 | 0.8 | 1.00 | 0.889 | 1.0 | 1.00 | 0.950 | 0.990 |
+| `CROSS-01` | `cross_domain` | 193.74 | 1.0 | 0.333 | 0.4 | 0.50 | 0.444 | 1.0 | 1.00 | 0.700 | 0.850 |
+| `CROSS-02` | `cross_domain` | 188.89 | 0.0 | 0.000 | 0.0 | 0.00 | 0.000 | 0.0 | 0.00 | 0.000 | 0.000 |
+| `OOS-01` | `out_of_scope` | 190.05 | — | — | — | — | — | — | — | — | — |
 
 ### Aggregate IR Metrics by K
 
 | Metric | `@1` | `@3` | `@5` |
 | :--- | ---: | ---: | ---: |
-| **Precision@K** | `1.000` | `1.000` | `1.000` |
-| **Recall@K** | `0.792` | `0.792` | `0.875` |
-| **F1@K** | `0.845` | `0.845` | `0.900` |
-| **Hit Rate@K** | `1.000` | `1.000` | `1.000` |
+| **Precision@K** | `0.625` | `0.333` | `0.350` |
+| **Recall@K** | `0.719` | `0.750` | `0.812` |
+| **F1@K** | `0.550` | `0.400` | `0.457` |
+| **Hit Rate@K** | `0.875` | `0.875` | `0.875` |
 
 ---
 
